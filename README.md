@@ -68,39 +68,49 @@ Developer <----> | Backstage Portal  |
 
 ---
 
-## 3) Quick start (blueprint / local view)
+## 3) Quick start
 
-This repo includes:
-- `platform/backstage/` (local docker-compose for Backstage)
-- `platform/gitops/` (Argo CD ApplicationSet + sample apps directory)
-- `platform/policies/` (Kyverno starter constraints)
-- `services/sample-fastapi/` (a fully working service)
-
-### Run Backstage locally
+### Local Development
+For local development and testing:
 ```bash
-cd platform/backstage
-docker compose up --build
+# Quick Backstage-only setup
+make local-backstage
+
+# Full local Kubernetes setup
+# See: docs/local-development-guide.md
 ```
 
-### Deploy GitOps objects
-In a real cluster, install Argo CD, then apply:
+### AWS Production Deployment
+For AWS EKS deployment:
 ```bash
-kubectl apply -k platform/gitops/bootstrap
+# Deploy EKS cluster
+cd platform/terraform/aws-eks
+terraform init && terraform apply
+
+# Full setup guide
+# See: docs/aws-deployment-guide.md
 ```
+
+**📖 Comprehensive Guides:**
+- **[Local Development Guide](docs/local-development-guide.md)** - Complete local setup with Kind + ArgoCD
+- **[AWS Deployment Guide](docs/aws-deployment-guide.md)** - Production EKS deployment walkthrough
 
 ---
 
-## 4) Choose a cloud
+## 4) Deployment Options
 
-This blueprint includes Terraform for AWS EKS (**minimal** and meant to be extended):
-- `platform/terraform/aws-eks/`
+### AWS EKS (Production)
+Complete production setup with EKS, ECR, ArgoCD, and monitoring:
+- **[📖 AWS Deployment Guide](docs/aws-deployment-guide.md)** - Step-by-step production deployment
+- Terraform for EKS cluster: `platform/terraform/aws-eks/`
+- Includes ECR setup, ArgoCD installation, and security configuration
 
-Run:
-```bash
-cd platform/terraform/aws-eks
-terraform init
-terraform apply
-```
+### Local Development
+Full local development environment with Kind:
+- **[📖 Local Development Guide](docs/local-development-guide.md)** - Complete local setup
+- Kind cluster with local registry
+- ArgoCD + Backstage integration
+- Hot-reload development workflow
 
 ---
 
