@@ -1,0 +1,8 @@
+apiVersion: v2
+name: sample-fastapi-gitops
+description: GitOps wrapper for sample-fastapi
+version: 0.1.0
+dependencies:
+  - name: sample-fastapi
+    version: 0.1.0
+    repository: "file://../../../../services/sample-fastapi/charts/sample-fastapi"

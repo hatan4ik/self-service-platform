@@ -1,0 +1,16 @@
+app:
+  title: Self-Service Platform
+  baseUrl: http://localhost:7007
+
+backend:
+  baseUrl: http://localhost:7007
+  listen:
+    port: 7007
+    host: 0.0.0.0
+
+catalog:
+  locations:
+    - type: file
+      target: ../../services/sample-fastapi/catalog-info.yaml
+
+# NOTE: For production, configure auth (OIDC), database, and integrations.

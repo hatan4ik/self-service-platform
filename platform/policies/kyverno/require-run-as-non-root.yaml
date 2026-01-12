@@ -1,0 +1,18 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-run-as-non-root
+spec:
+  validationFailureAction: Audit
+  background: true
+  rules:
+    - name: require-non-root
+      match:
+        resources:
+          kinds: ["Pod"]
+      validate:
+        message: "Containers must runAsNonRoot."
+        pattern:
+          spec:
+            securityContext:
+              runAsNonRoot: true

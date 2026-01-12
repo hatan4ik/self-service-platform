@@ -1,0 +1,8 @@
+services:
+  backstage:
+    image: backstage/backstage:latest
+    ports:
+      - "7007:7007"
+    volumes:
+      - ./app-config.local.yaml:/app/app-config.local.yaml:ro
+    command: ["node", "packages/backend", "--config", "app-config.local.yaml"]

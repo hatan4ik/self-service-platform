@@ -1,0 +1,44 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sample-fastapi
+  description: Sample FastAPI service created via the platform golden path.
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+spec:
+  type: service
+  owner: platform-team
+  lifecycle: experimental
+  providesApis:
+    - sample-fastapi-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: sample-fastapi-api
+  description: OpenAPI for sample-fastapi.
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: platform-team
+  definition: |
+    openapi: 3.0.0
+    info:
+      title: Sample FastAPI
+      version: 0.1.0
+    paths:
+      /v1/hello:
+        get:
+          parameters:
+            - name: name
+              in: query
+              schema:
+                type: string
+          responses:
+            '200':
+              description: OK
+      /healthz:
+        get:
+          responses:
+            '200':
+              description: OK

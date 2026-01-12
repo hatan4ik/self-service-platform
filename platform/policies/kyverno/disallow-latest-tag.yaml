@@ -1,0 +1,19 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: disallow-latest-tag
+spec:
+  validationFailureAction: Audit
+  background: true
+  rules:
+    - name: no-latest
+      match:
+        resources:
+          kinds:
+            - Pod
+      validate:
+        message: "Do not use the :latest image tag."
+        pattern:
+          spec:
+            containers:
+              - image: "!*:latest"

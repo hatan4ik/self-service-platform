@@ -1,0 +1,50 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: create-fastapi-service
+  title: Create FastAPI Service (Golden Path)
+  description: Scaffold a new FastAPI service with Helm + GitOps + OpenAPI catalog registration.
+spec:
+  owner: platform-team
+  type: service
+  parameters:
+    - title: Service details
+      required: [name, owner]
+      properties:
+        name:
+          title: Service name
+          type: string
+          pattern: '^[a-z][a-z0-9-]{2,30}$'
+        owner:
+          title: Owner (team)
+          type: string
+        description:
+          title: Description
+          type: string
+  steps:
+    - id: fetch
+      name: Fetch base
+      action: fetch:template
+      input:
+        url: ../../services/sample-fastapi
+        values:
+          name: ${{ parameters.name }}
+          owner: ${{ parameters.owner }}
+          description: ${{ parameters.description }}
+    - id: publish
+      name: Publish (placeholder)
+      action: debug:log
+      input:
+        message: |
+          In production, replace this step with publish:github or publish:gitlab
+          and set repo integrations + auth tokens.
+    - id: register
+      name: Register in Catalog (placeholder)
+      action: debug:log
+      input:
+        message: |
+          In production, call catalog:register with the new repository URL.
+  output:
+    links:
+      - title: Next steps
+        url: https://example.internal/docs/platform/onboarding

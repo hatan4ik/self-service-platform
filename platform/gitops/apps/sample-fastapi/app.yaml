@@ -1,0 +1,2 @@
+# This file is informational; ArgoCD uses the directory itself as the application source.
+# The actual Helm chart lives under services/sample-fastapi/charts/sample-fastapi.
